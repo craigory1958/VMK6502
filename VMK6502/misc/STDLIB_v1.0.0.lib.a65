@@ -17,8 +17,8 @@
 
    .JSRWPB     .macro   sub, ra        ; Jump to SubRoutine w/Parameter Block
 
-                    JSR     ${sub}
-                   .word    ${ra} -1   ; Point 1 byte before actual return address
+                    JSR     $0210 ;${sub}
+                   .word    $0207 ;${ra} -1   ; Point 1 byte before actual return address
 
                .endmacro
 
@@ -29,31 +29,31 @@
 
             ; Pull return address into X:Y
 
- 	                PLA                 ; Pull RAP low-byte
-	                TAY
-	                PLA                 ; Pull RAP high-byte
-	                TAX
+                    PLA                 ; Pull RAP low-byte
+                    TAY
+                    PLA                 ; Pull RAP high-byte
+                    TAX
 
-			; 6502 return addresses on stack are 1 byte before actual return address
+            ; 6502 return addresses on stack are 1 byte before actual return address
 
-	                DEY                 
-	                STY     RTSWPB_rap
-	                BNE     @ne
-	                DEX
+                    DEY
+                    STY     RTSWPB_rap
+                    BNE     @ne
+                    DEX
             @ne
-	                STX     RTSWPB_rap +1
+                    STX     RTSWPB_rap +1
 
-			; Push return address on to stack
+            ; Push return address on to stack
 
-	                LDY     #$01        
-	                LDA     (RTSWPB_rap), Y    ; High-byte first
-	                PHA
-	                DEY
-	                LDA     (RTSWPB_rap), Y    ; Low-byte second
-	                PHA
+                    LDY     #$01
+                    LDA     [RTSWPB_rap], Y    ; High-byte first
+                    PHA
+                    DEY
+                    LDA     [RTSWPB_rap], Y    ; Low-byte second
+                    PHA
 
-	                RTS
-       
+                    RTS
+
                    .ifndef  RTSWPB_rap
                        .segment "MPU65XX_ZP"
 

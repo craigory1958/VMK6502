@@ -20,7 +20,7 @@
    .DECLARE    .macro   ver
 
                    .ifndef  declared
-   
+
                        .scope   declared, as=$${as}
         declared       .equ     ${ver}
 

@@ -4,12 +4,12 @@
 ;   Label           OPC     Operand/Arg(s)
 ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;   ;
 ;
-											
-               .include  "STDLIB.a65", list=.list
-											
-               .include  "STDLIB.def.a65", as=.STDL, list=.list
 
-                   .STDL:.DECLARE   .STDL:V1, list=.list
+               .include  "STDLIB.a65"
+
+               .include  "STDLIB.def.a65", as=.STDL
+
+                   .STDL:.DECLARE   .STDL:V1
 
 
                .org      $0200
